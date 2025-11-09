@@ -1,0 +1,1875 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJ Stock - Craftsmanship in Transport Engineering</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <style>
+        /* ---
+        Color Palette & Base Styles
+        Based on AJ Stock logo (Black & Yellow/Gold: #fca500, #222222)
+        --- */
+        :root {
+            --brand-yellow: #fca500; /* Primary brand yellow/gold */
+            --brand-black: #222222;  /* Primary brand black */
+            --brand-dark-gray: #333333; /* For section backgrounds, text */
+            --brand-medium-gray: #4a4a4a; /* For specific elements like navigation hover bg */
+            --brand-light-gray: #f2f2f2; /* For lighter section backgrounds */
+            --brand-white: #ffffff;
+            --text-dark: #333333;
+            --text-light: #f0f0f0;
+            --text-accent: var(--brand-yellow);
+        }
+
+        /* ---
+        Base Styles
+        --- */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden; 
+            background-color: var(--brand-white);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800; /* Slightly bolder for impact */
+            color: var(--brand-black);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--brand-yellow);
+            transition: color 0.3s ease;
+        }
+        a:hover {
+            color: #e09000;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background-color: var(--brand-yellow);
+            color: var(--brand-black);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .btn-primary:hover {
+            background-color: #e09000;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--brand-white);
+            border: 2px solid var(--brand-white);
+        }
+        .btn-secondary:hover {
+            background-color: var(--brand-white);
+            color: var(--brand-black);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-dark {
+            background-color: var(--brand-black);
+            color: var(--brand-yellow);
+            border: 2px solid var(--brand-black);
+        }
+        .btn-dark:hover {
+            background-color: var(--brand-dark-gray);
+            border-color: var(--brand-dark-gray);
+            color: var(--brand-white);
+            transform: translateY(-2px);
+        }
+        
+        section {
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden; 
+        }
+
+        .section-tag {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--brand-yellow);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            display: inline-block;
+            position: relative;
+            padding-left: 25px;
+        }
+        .section-tag::before {
+            content: '>>>';
+            position: absolute;
+            left: 0;
+            color: var(--brand-yellow);
+        }
+
+        .section-title {
+            text-align: left; /* Default to left align */
+            margin-bottom: 60px;
+        }
+        .section-title.text-center { /* For sections that need center alignment */
+             text-align: center;
+        }
+        .section-title h2 {
+            font-size: 3.2rem;
+            line-height: 1.2;
+            margin-top: 0;
+        }
+        .section-title p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            color: var(--text-dark);
+            margin: 20px 0 0;
+        }
+        .section-title.text-center p {
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+
+        /* ---
+        Top Bar (AJ Stock style)
+        --- */
+        .top-bar {
+            background-color: var(--brand-black);
+            color: var(--text-light);
+            padding: 12px 0;
+            font-size: 0.85rem;
+        }
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .top-bar-left span, .top-bar-right span {
+            margin-right: 25px;
+        }
+        .top-bar-left i, .top-bar-right i {
+            color: var(--brand-yellow);
+            margin-right: 8px;
+        }
+        .social-icons a {
+            color: var(--text-light);
+            margin-left: 18px;
+            font-size: 1rem;
+        }
+        .social-icons a:hover {
+            color: var(--brand-yellow);
+        }
+
+        /* ---
+        Main Navigation (AJ Stock style)
+        --- */
+        .navbar {
+            background: var(--brand-white);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 2.5rem;
+            color: var(--brand-black);
+            z-index: 1002;
+        }
+        .navbar-logo span {
+            color: var(--brand-yellow);
+        }
+        .navbar-nav {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+        }
+        .navbar-nav li {
+            margin-left: 40px;
+        }
+        .navbar-nav a {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--brand-black);
+            text-decoration: none;
+            font-size: 1rem;
+            text-transform: uppercase;
+            position: relative;
+            padding-bottom: 8px; /* For underline effect */
+        }
+        .navbar-nav a:hover,
+        .navbar-nav a.active {
+            color: var(--brand-yellow);
+        }
+        .navbar-nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 3px;
+            background: var(--brand-yellow);
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+        .navbar-nav a:hover::after,
+        .navbar-nav a.active::after {
+            width: 100%;
+        }
+        .nav-cta-btn {
+            margin-left: 40px;
+        }
+        .nav-cta-btn .btn {
+            padding: 10px 25px;
+            font-size: 0.9rem;
+        }
+
+        /* ---
+        Hero Section (AJ Stock style)
+        --- */
+        .hero {
+            height: 95vh;
+            /* Replace placeholder with your hero image */
+            background: url('https://via.placeholder.com/1920x1080/222/555?text=AJ+Stock+Truck+Hero') no-repeat center center/cover;
+            position: relative;
+            display: flex;
+            align-items: center;
+            color: var(--brand-white);
+            text-align: left;
+            z-index: 1; /* To ensure overlay works */
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.75); /* Darker overlay for contrast */
+            z-index: -1; /* Behind content but above background */
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 850px;
+            padding-bottom: 80px; /* Space for buttons */
+        }
+        .hero-content .section-tag {
+            color: var(--brand-yellow);
+            padding-left: 0; /* Remove default padding from inherited style */
+        }
+        .hero-content .section-tag::before {
+            content: ''; /* Remove default '>>>' */
+        }
+        .hero-content h1 {
+            font-size: 4.8rem;
+            font-weight: 800;
+            color: var(--brand-white);
+            line-height: 1.1;
+            margin: 15px 0 25px;
+        }
+        .hero-content p {
+            font-size: 1.25rem;
+            margin: 0 0 40px;
+            color: var(--text-light);
+            max-width: 600px;
+        }
+        .hero-content .btn {
+            margin-right: 25px;
+        }
+
+        /* ---
+        About Section (Connecting the World - AJ Stock style)
+        --- */
+        .about-intro {
+            background-color: var(--brand-white);
+            text-align: center;
+            padding: 120px 0;
+        }
+        .about-intro .section-tag {
+            margin-bottom: 20px;
+        }
+        .about-intro h2 {
+            font-size: 3.8rem;
+            max-width: 900px;
+            margin: 0 auto 30px;
+        }
+        .about-intro p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        /* ---
+        Driven by Logistics / Stats Section (AJ Stock style)
+        --- */
+        .driven-by-stats {
+            /* Replace placeholder with your image */
+            background: url('https://via.placeholder.com/1920x800/333/666?text=Worker+Tablet+Background') no-repeat center center/cover;
+            position: relative;
+            padding: 100px 0;
+            color: var(--brand-white);
+            z-index: 1;
+        }
+        .driven-by-stats .hero-overlay { /* Reuse hero overlay for consistency */
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        .driven-by-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        .driven-by-text {
+            flex: 2;
+            min-width: 300px;
+            max-width: 600px;
+        }
+        .driven-by-text h2 {
+            color: var(--brand-white);
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        .driven-by-text .btn {
+            margin-top: 30px;
+        }
+        .driven-by-stats-grid {
+            flex: 1;
+            min-width: 280px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+        .stat-card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 30px;
+            border-radius: 8px;
+            border-top: 3px solid var(--brand-yellow);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        .stat-card h3 {
+            color: var(--brand-yellow);
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        .stat-card p {
+            font-size: 1rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        /* ---
+        Comprehensive Logistics Services (AJ Stock style)
+        --- */
+        .services-overview {
+            background-color: var(--brand-light-gray);
+            padding: 100px 0;
+        }
+        .services-overview .section-title {
+            text-align: center;
+        }
+        .services-overview .section-title h2 {
+            font-size: 3.5rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .service-card {
+            background: var(--brand-white);
+            padding: 40px 30px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-top-color 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border-top: 5px solid transparent; /* Highlight on hover */
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            box-sizing: border-box; /* Ensure padding is included in height */
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+            border-top-color: var(--brand-yellow);
+        }
+        .service-card i {
+            font-size: 3.5rem;
+            color: var(--brand-yellow);
+            margin-bottom: 25px;
+            display: block;
+        }
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+        .service-card p {
+            font-size: 1rem;
+            color: var(--text-dark);
+            flex-grow: 1; /* Allow p to grow */
+        }
+
+        /* ---
+        Diverse Fleet Section (AJ Stock style)
+        --- */
+        .diverse-fleet {
+            background-color: var(--brand-black);
+            color: var(--brand-white);
+            padding: 100px 0;
+        }
+        .diverse-fleet .section-title h2 {
+            color: var(--brand-white);
+            font-size: 3.5rem;
+            max-width: 800px;
+        }
+        .fleet-item {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin-bottom: 80px; /* Space between items */
+        }
+        .fleet-item:last-child {
+            margin-bottom: 0;
+        }
+        .fleet-item:nth-child(even) { /* Reverse layout for even items */
+            flex-direction: row-reverse;
+        }
+        .fleet-image {
+            flex: 1;
+            min-width: 300px; /* Responsive adjustment */
+            height: 350px;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .fleet-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .fleet-item:hover .fleet-image img {
+            transform: scale(1.05);
+        }
+        .fleet-content {
+            flex: 1.2;
+            min-width: 300px; /* Responsive adjustment */
+        }
+        .fleet-content .number {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 4rem;
+            color: var(--brand-yellow);
+            line-height: 1;
+            margin-bottom: 15px;
+        }
+        .fleet-content h3 {
+            font-size: 2.2rem;
+            color: var(--brand-white);
+            margin-bottom: 10px;
+        }
+        .fleet-content .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            display: block;
+        }
+        .fleet-content p {
+            color: var(--text-light);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        .fleet-content .btn {
+            border-color: var(--brand-yellow);
+            color: var(--brand-yellow);
+            background-color: transparent;
+        }
+        .fleet-content .btn:hover {
+            background-color: var(--brand-yellow);
+            color: var(--brand-black);
+        }
+
+        /* ---
+        Why Choose Us (Logistics Partner - AJ Stock style)
+        --- */
+        .trusted-partner {
+            background: var(--brand-white);
+            padding: 100px 0;
+        }
+        .partner-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+        .partner-image {
+            flex: 1;
+            min-width: 300px; /* Responsive adjustment */
+            height: 550px;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .partner-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .partner-text {
+            flex: 1.2;
+            min-width: 300px; /* Responsive adjustment */
+        }
+        .partner-text .section-tag {
+            margin-bottom: 15px;
+        }
+        .partner-text h2 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+        .partner-list ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .partner-list li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 18px;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+        .partner-list li i {
+            color: var(--brand-yellow);
+            font-size: 1.5rem;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        .partner-cta {
+            margin-top: 40px;
+            display: flex;
+            gap: 20px;
+        }
+        .partner-cta .btn-secondary {
+            border-color: var(--brand-black);
+            color: var(--brand-black);
+        }
+        .partner-cta .btn-secondary:hover {
+            background-color: var(--brand-black);
+            color: var(--brand-white);
+        }
+
+        /* ---
+        Your Cargo Handled with Care (AJ Stock style)
+        --- */
+        .cargo-care {
+            background-color: var(--brand-dark-gray);
+            padding: 100px 0;
+            color: var(--brand-white);
+        }
+        .cargo-care-content {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .cargo-care-text {
+            flex: 1;
+            min-width: 300px; /* Responsive adjustment */
+        }
+        .cargo-care-text h2 {
+            font-size: 3.8rem;
+            line-height: 1.1;
+            color: var(--brand-white);
+            margin-bottom: 25px;
+        }
+        .cargo-care-text p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+        .cargo-care-features {
+            flex: 1.2;
+            min-width: 300px; /* Responsive adjustment */
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .care-feature-card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 30px;
+            border-radius: 8px;
+            border-bottom: 3px solid var(--brand-yellow);
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .care-feature-card i {
+            font-size: 3rem;
+            color: var(--brand-yellow);
+            margin-bottom: 15px;
+        }
+        .care-feature-card h3 {
+            font-size: 1.3rem;
+            color: var(--brand-white);
+            margin-bottom: 10px;
+        }
+        .care-feature-card p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        /* ---
+        Testimonials (What Our Clients Say - AJ Stock style)
+        --- */
+        .testimonials {
+            background: var(--brand-light-gray);
+            padding: 100px 0;
+        }
+        .testimonials .section-title {
+            text-align: center;
+        }
+        .testimonials .section-title h2 {
+            font-size: 3.5rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .testimonial-card {
+            background: var(--brand-white);
+            padding: 35px;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-sizing: border-box; /* Ensure padding is included in height */
+        }
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+        }
+        .testimonial-card .stars {
+            color: var(--brand-yellow);
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+        .testimonial-card p {
+            font-size: 1rem;
+            color: var(--text-dark);
+            line-height: 1.7;
+            margin-bottom: 25px;
+            flex-grow: 1; /* Allows text to push author to bottom */
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+        }
+        .testimonial-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+            border: 2px solid var(--brand-yellow);
+        }
+        .author-details h5 {
+            font-size: 1rem;
+            margin: 0;
+            color: var(--brand-black);
+            text-transform: none;
+            font-weight: 700;
+        }
+        .author-details span {
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        /* ---
+        Global Footprint (AJ Stock style)
+        --- */
+        .global-footprint {
+            background: var(--brand-black);
+            padding: 100px 0;
+            color: var(--brand-white);
+        }
+        .global-footprint-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+        .footprint-info {
+            flex: 1;
+            min-width: 300px; /* Responsive adjustment */
+        }
+        .footprint-info .section-tag {
+            color: var(--brand-yellow);
+            margin-bottom: 15px;
+        }
+        .footprint-info h2 {
+            font-size: 3.8rem;
+            line-height: 1.1;
+            color: var(--brand-white);
+            margin-bottom: 40px;
+        }
+        .footprint-stat {
+            margin-bottom: 30px;
+        }
+        .footprint-stat h3 {
+            font-size: 2.8rem;
+            color: var(--brand-yellow);
+            margin-bottom: 5px;
+        }
+        .footprint-stat p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+        .footprint-map {
+            flex: 1.5;
+            min-width: 300px; /* Responsive adjustment */
+            /* Replace placeholder with your map image */
+            background: url('https://via.placeholder.com/800x500/333/666?text=World+Map') no-repeat center center/cover;
+            height: 500px; /* Fixed height for map */
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        .footprint-map::before { /* Simple placeholder for dots */
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at 20% 40%, rgba(252,165,0,0.5) 5px, transparent 6px),
+                        radial-gradient(circle at 80% 60%, rgba(252,165,0,0.5) 5px, transparent 6px),
+                        radial-gradient(circle at 40% 70%, rgba(252,165,0,0.5) 5px, transparent 6px),
+                        radial-gradient(circle at 60% 30%, rgba(252,165,0,0.5) 5px, transparent 6px);
+            opacity: 0.8;
+        }
+
+        /* ---
+        Footer (AJ Stock style)
+        --- */
+        .footer {
+            background: var(--brand-black);
+            color: var(--text-light);
+            padding-top: 80px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            padding-bottom: 50px;
+            border-bottom: 1px solid var(--brand-dark-gray);
+        }
+        .footer-col {
+            padding: 0 15px;
+        }
+        .footer-col h4 {
+            color: var(--brand-white);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        .footer-col h4::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: var(--brand-yellow);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            border-radius: 2px;
+        }
+        .footer-col p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #b0b0b0;
+        }
+        .footer-col .footer-logo {
+            font-size: 2rem;
+            color: var(--brand-white);
+            font-weight: 800;
+        }
+        .footer-col .footer-logo span {
+            color: var(--brand-yellow);
+        }
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .footer-col li {
+            margin-bottom: 12px;
+        }
+        .footer-col li a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s, padding-left 0.3s;
+            position: relative;
+            padding-left: 20px;
+            display: inline-block;
+        }
+        .footer-col li a::before {
+            content: '\f0da'; /* Font Awesome angle-right icon */
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--brand-yellow);
+            transition: left 0.3s ease;
+        }
+        .footer-col li a:hover {
+            color: var(--brand-yellow);
+            padding-left: 25px;
+        }
+        .footer-col li a:hover::before {
+             left: 5px;
+        }
+        .footer-col .contact-info {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-col .contact-info li {
+            display: flex;
+            align-items: flex-start;
+            padding-left: 0;
+            color: #b0b0b0;
+        }
+        .footer-col .contact-info i {
+            width: 25px;
+            color: var(--brand-yellow);
+            margin-right: 10px;
+            flex-shrink: 0;
+            margin-top: 4px;
+        }
+        .footer-col .social-icons {
+            margin-top: 25px;
+        }
+        .footer-col .social-icons a {
+            margin-left: 0;
+            margin-right: 15px;
+        }
+        
+        .footer-bottom {
+            background: #111; /* Even darker black */
+            padding: 25px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #888;
+        }
+        .footer-bottom p {
+            margin: 0;
+        }
+        .footer-bottom a {
+            color: var(--brand-yellow);
+            text-decoration: none;
+        }
+
+        /* ---
+        Mobile Menu (NEW)
+        --- */
+        .menu-toggle {
+            display: none; /* Hidden by default */
+            font-size: 1.5rem;
+            color: var(--brand-black);
+            cursor: pointer;
+            z-index: 1002;
+        }
+        .mobile-nav-overlay {
+            position: fixed;
+            top: 0;
+            left: -100%; /* Start off-screen */
+            width: 100%;
+            height: 100vh;
+            background: var(--brand-black);
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: left 0.3s ease-in-out;
+        }
+        .mobile-nav-overlay.active {
+            left: 0;
+        }
+        .mobile-nav-overlay ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            text-align: center;
+        }
+        .mobile-nav-overlay li {
+            margin: 20px 0;
+        }
+        .mobile-nav-overlay a {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--brand-white);
+            text-decoration: none;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+        .mobile-nav-overlay a:hover {
+            color: var(--brand-yellow);
+        }
+        .mobile-nav-overlay .btn {
+            margin-top: 30px;
+        }
+        .menu-toggle .fa-times { /* Close icon */
+            display: none;
+            color: var(--brand-white);
+        }
+        .menu-toggle.active .fa-bars { display: none; }
+        .menu-toggle.active .fa-times { display: block; }
+        /* Prevent body scroll when mobile menu is open */
+        body.mobile-menu-active {
+            overflow: hidden;
+        }
+
+        /* ---
+        Animation Styles
+        --- */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        
+        .animate-on-scroll.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Hero Content animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .hero-content .section-tag {
+            animation: fadeInUp 0.8s ease-out 0.3s forwards;
+            opacity: 0;
+        }
+        .hero-content h1 {
+            animation: fadeInUp 0.8s ease-out 0.5s forwards;
+            opacity: 0;
+        }
+        .hero-content p {
+            animation: fadeInUp 0.8s ease-out 0.7s forwards;
+            opacity: 0;
+        }
+        .hero-content .btn-primary {
+            animation: fadeInUp 0.8s ease-out 0.9s forwards;
+            opacity: 0;
+        }
+        .hero-content .btn-secondary {
+            animation: fadeInUp 0.8s ease-out 1.1s forwards;
+            opacity: 0;
+        }
+
+        /* Stagger grid items */
+        .grid-3 .animate-on-scroll:nth-child(2) { transition-delay: 0.1s; }
+        .grid-3 .animate-on-scroll:nth-child(3) { transition-delay: 0.2s; }
+        .grid-4 .animate-on-scroll:nth-child(2) { transition-delay: 0.1s; }
+        .grid-4 .animate-on-scroll:nth-child(3) { transition-delay: 0.2s; }
+        .grid-4 .animate-on-scroll:nth-child(4) { transition-delay: 0.3s; }
+        
+        
+        /* ---
+        Responsive Media Queries
+        --- */
+
+        /* Tablet & Laptop (Hide desktop nav) */
+        @media (max-width: 992px) {
+            .navbar-nav {
+                display: none;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .navbar-logo {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.8rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 3.8rem;
+            }
+            
+            .about-intro h2 {
+                font-size: 3rem;
+            }
+            
+            .driven-by-text h2,
+            .services-overview .section-title h2,
+            .diverse-fleet .section-title h2,
+            .partner-text h2,
+            .cargo-care-text h2,
+            .testimonials .section-title h2,
+            .footprint-info h2 {
+                font-size: 2.8rem;
+            }
+            
+            .fleet-item, .fleet-item:nth-child(even) {
+                flex-direction: column;
+                gap: 30px;
+            }
+            .fleet-image, .fleet-content {
+                min-width: 100%;
+                width: 100%;
+            }
+        }
+
+        /* Mobile (Stacking and font sizes) */
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 0;
+            }
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+
+            .top-bar .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .top-bar-left, .top-bar-right {
+                margin-bottom: 5px;
+            }
+            .social-icons {
+                margin-top: 10px;
+            }
+
+            .navbar-logo {
+                font-size: 1.8rem;
+            }
+
+            .hero {
+                text-align: center;
+                height: 85vh;
+            }
+            .hero-content {
+                padding-bottom: 0;
+            }
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            .hero-content p {
+                font-size: 1rem;
+                margin-bottom: 30px;
+            }
+            .hero-content .btn {
+                display: block;
+                margin: 15px auto 0;
+                width: 80%;
+                box-sizing: border-box; /* Fix padding issue */
+            }
+            .hero-content .btn-secondary {
+                margin-right: auto;
+            }
+            
+            .about-intro h2 {
+                font-size: 2.2rem;
+            }
+            .about-intro p {
+                font-size: 1.1rem;
+            }
+            
+            .driven-by-text h2,
+            .services-overview .section-title h2,
+            .diverse-fleet .section-title h2,
+            .partner-text h2,
+            .cargo-care-text h2,
+            .testimonials .section-title h2,
+            .footprint-info h2 {
+                font-size: 2.2rem;
+            }
+            
+            .partner-image, .partner-text,
+            .cargo-care-text, .cargo-care-features,
+            .footprint-info, .footprint-map {
+                min-width: 100%;
+                width: 100%;
+            }
+            .partner-image {
+                height: 400px;
+            }
+            .cargo-care-features {
+                grid-template-columns: 1fr;
+            }
+            .footprint-map {
+                height: 350px;
+            }
+
+            /* ---
+        Insights (Blog) Section (AJ Stock style)
+        --- */
+        .insights-blog {
+            background-color: var(--brand-light-gray);
+        }
+        .blog-card {
+            background: var(--brand-white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+        }
+        .blog-card-image {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+        .blog-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .blog-card:hover .blog-card-image img {
+            transform: scale(1.05);
+        }
+        .blog-card-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .blog-meta .tag {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--brand-black);
+            background-color: var(--brand-yellow);
+            padding: 4px 10px;
+            border-radius: 4px;
+        }
+        .blog-meta .date {
+            font-size: 0.8rem;
+            color: #777;
+        }
+        .blog-card-content h3 {
+            font-size: 1.25rem;
+            line-height: 1.4;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+        .blog-card-content .read-more {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--brand-yellow);
+            font-size: 0.9rem;
+            display: inline-block;
+        }
+        .blog-card-content .read-more i {
+            margin-left: 5px;
+            transition: margin-left 0.3s ease;
+        }
+        .blog-card-content .read-more:hover i {
+            margin-left: 10px;
+        }
+
+        /* ---
+        FAQ Section (AJ Stock style)
+        --- */
+        .faq-section {
+            background-color: var(--brand-white);
+        }
+        .faq-content {
+            display: flex;
+            gap: 60px;
+            align-items: flex-start;
+        }
+        .faq-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        .faq-text h2 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        .faq-text p {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+        .faq-accordion {
+            flex: 1.2;
+            min-width: 300px;
+        }
+        .accordion-item {
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .accordion-header {
+            background: none;
+            border: none;
+            width: 100%;
+            text-align: left;
+            padding: 25px 0;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--brand-black);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: color 0.3s ease;
+        }
+        .accordion-header:hover {
+            color: var(--brand-yellow);
+        }
+        .accordion-header i {
+            color: var(--brand-yellow);
+            font-size: 1rem;
+            transition: transform 0.3s ease;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+        }
+        .accordion-content p {
+            padding: 0 10px 25px 0;
+            font-size: 1rem;
+            color: var(--text-dark);
+            margin: 0;
+            line-height: 1.7;
+        }
+        /* Active State for Accordion */
+        .accordion-item.active .accordion-header {
+            color: var(--brand-yellow);
+        }
+        .accordion-item.active .accordion-header i {
+            transform: rotate(180deg);
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 200px; /* Adjust as needed for content */
+        }
+        
+            .footer-grid {
+                text-align: center;
+            }
+            .footer-col h4::after {
+                margin: 10px auto 0;
+            }
+            .footer-col .contact-info li {
+                justify-content: center;
+            }
+            .footer-col .social-icons {
+                justify-content: center;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left">
+                <span><i class="fas fa-phone-alt"></i> (08) 8723 1111</span>
+                <span><i class="fas fa-envelope"></i> enquiries@ajstock.com.au</span>
+            </div>
+            <div class="top-bar-right">
+                <span><i class="fas fa-map-marker-alt"></i> 15-21 Sturt Street, Mount Gambier, SA 5290</span>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="navbar-logo">AJ<span>Stock</span></a>
+            
+            <ul class="navbar-nav">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Products</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Gallery</a></li>
+                <li><a href="#">Contact</a></li>
+                <li class="nav-cta-btn"><a href="#" class="btn btn-primary">Get a Quote</a></li>
+            </ul>
+
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-nav-overlay">
+        <ul>
+            <li><a href="#" class="mobile-nav-link">Home</a></li>
+            <li><a href="#" class="mobile-nav-link">About</a></li>
+            <li><a href="#" class="mobile-nav-link">Products</a></li>
+            <li><a href="#" class="mobile-nav-link">Services</a></li>
+            <li><a href="#" class="mobile-nav-link">Gallery</a></li>
+            <li><a href="#" class="mobile-nav-link">Contact</a></li>
+            <li><a href="#" class="btn btn-primary mobile-nav-link">Get a Quote</a></li>
+        </ul>
+    </div>
+
+
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <span class="section-tag">Since 1896</span>
+                <h1>Craftsmanship in Transport Engineering</h1>
+                <p>We build high-quality, custom truck bodies, trays, and tippers designed for Australian conditions.</p>
+                <a href="#" class="btn btn-primary">View Our Products</a>
+                <a href="#" class="btn btn-secondary">About Us</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-intro">
+        <div class="container">
+            <span class="section-tag animate-on-scroll">Welcome to AJ Stock</span>
+            <h2 class="animate-on-scroll">Building Australia's Toughest Truck Bodies</h2>
+            <p class="animate-on-scroll">For over 120 years, AJ Stock has been the trusted name in transport engineering. We combine generations of experience with modern technology to deliver custom solutions that are built to last.</p>
+        </div>
+    </section>
+    
+    <section class="driven-by-stats">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="driven-by-content">
+                <div class="driven-by-text animate-on-scroll">
+                    <span class="section-tag">Our Expertise</span>
+                    <h2>Driven by Quality & Precision</h2>
+                    <p>We're not just builders; we're problem solvers. Our in-house design and engineering team works with you to create the perfect solution for your specific application, ensuring maximum durability and efficiency.</p>
+                    <a href="#" class="btn btn-primary">Get Your Quote</a>
+                </div>
+                <div class="driven-by-stats-grid">
+                    <div class="stat-card animate-on-scroll">
+                        <h3>125+</h3>
+                        <p>Years of continuous operation and engineering excellence.</p>
+                    </div>
+                    <div class="stat-card animate-on-scroll">
+                        <h3>100%</h3>
+                        <p>Australian owned, operated, and manufactured.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="services-overview">
+        <div class="container">
+            <div class="section-title text-center animate-on-scroll">
+                <span class="section-tag">Our Capabilities</span>
+                <h2>What We Build</h2>
+            </div>
+            <div class="grid-3">
+                <div class="service-card animate-on-scroll">
+                    <i class="fas fa-truck-pickup"></i>
+                    <h3>Custom Trays</h3>
+                    <p>Durable and reliable steel and aluminium trays built to your exact specifications for any ute or truck.</p>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <i class="fas fa-truck-moving"></i>
+                    <h3>Tipper Bodies</h3>
+                    <p>Heavy-duty tipper bodies designed for performance and longevity in the toughest conditions.</p>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <i class="fas fa-truck"></i>
+                    <h3>Specialised Bodies</h3>
+                    <p>From service bodies to crane trucks, we engineer and build complex solutions for any application.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="diverse-fleet">
+        <div class="container">
+            <div class="section-title animate-on-scroll">
+                <span class="section-tag">Project Spotlight</span>
+                <h2>Engineered for Purpose</h2>
+            </div>
+            
+            <div class="fleet-item animate-on-scroll">
+                <div class="fleet-image">
+                    <img src="https://via.placeholder.com/600x400/ccc/888?text=Custom+Tipper+Build" alt="Custom Tipper Build">
+                </div>
+                <div class="fleet-content">
+                    <span class="number">01</span>
+                    <h3>Heavy-Duty Tippers</h3>
+                    <span class="subtitle">For Civil & Construction</span>
+                    <p>Our heavy-duty tippers are built using high-tensile steel, premium hydraulics, and robust designs to handle maximum payloads and provide years of reliable service.</p>
+                    <a href="#" class="btn">View Tipper Range</a>
+                </div>
+            </div>
+            
+            <div class="fleet-item animate-on-scroll">
+                <div class="fleet-image">
+                    <img src="https://via.placeholder.com/600x400/ccc/888?text=Aluminium+Ute+Tray" alt="Aluminium Ute Tray">
+                </div>
+                <div class="fleet-content">
+                    <span class="number">02</span>
+                    <h3>Aluminium Trays</h3>
+                    <span class="subtitle">For Trades & Fleet</span>
+                    <p>Combining strength with lightweight efficiency, our custom aluminium trays feature fully welded construction, custom toolboxes, and a range of accessories to suit any trade.</p>
+                    <a href="#" class="btn">View Tray Range</a>
+                </div>
+            </div>
+            
+            <div class="fleet-item animate-on-scroll">
+                <div class="fleet-image">
+                    <img src="https://via.placeholder.com/600x400/ccc/888?text=Specialised+Service+Body" alt="Specialised Service Body">
+                </div>
+                <div class="fleet-content">
+                    <span class="number">03</span>
+                    <h3>Service Bodies</h3>
+                    <span class="subtitle">For Field Operations</span>
+                    <p>We design and manufacture fully-equipped service bodies with integrated tool storage, crane mounts, and power systems to create the ultimate mobile workshop.</p>
+                    <a href="#" class="btn">View Specialised Range</a>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+    
+    <section class="trusted-partner">
+        <div class="container">
+            <div class="partner-content">
+                <div class="partner-image animate-on-scroll">
+                    <img src="https://via.placeholder.com/500x600/ccc/888?text=AJ+Stock+Workshop+Staff" alt="AJ Stock Workshop">
+                </div>
+                <div class="partner-text animate-on-scroll">
+                    <span class="section-tag">Why Choose Us?</span>
+                    <h2>Your Partner in Engineering</h2>
+                    <div class="partner-list">
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> <strong>Unmatched Quality:</strong> Uncompromising commitment to the highest standards.</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>True Customisation:</strong> If you can dream it, we can design and build it.</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Generations of Experience:</strong> Over 120 years of industry-leading expertise.</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>End-to-End Service:</strong> From 3D design to manufacturing and fitment.</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Australian Made:</strong> Built tough for Australian conditions.</li>
+                        </ul>
+                    </div>
+                    <div class="partner-cta">
+                        <a href="#" class="btn btn-primary">Our Services</a>
+                        <a href="#" class="btn btn-secondary btn-dark">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="cargo-care">
+        <div class="container">
+            <div class="cargo-care-content">
+                <div class="cargo-care-text animate-on-scroll">
+                    <h2>Beyond the Build: Our Services</h2>
+                    <p>We provide complete support for the life of your vehicle. Our large, fully-equipped workshop handles everything from complex repairs and modifications to routine maintenance and spare parts.</p>
+                </div>
+                <div class="cargo-care-features">
+                    <div class="care-feature-card animate-on-scroll">
+                        <i class="fas fa-tools"></i>
+                        <h3>Repairs & Maintenance</h3>
+                        <p>Full-service workshop for all truck body and hydraulics repairs.</p>
+                    </div>
+                    <div class="care-feature-card animate-on-scroll">
+                        <i class="fas fa-cogs"></i>
+                        <h3>Spare Parts</h3>
+                        <p>We stock a wide range of parts to keep you on the road.</p>
+                    </div>
+                    <div class="care-feature-card animate-on-scroll">
+                        <i class="fas fa-truck-monster"></i>
+                        <h3>Modifications</h3>
+                        <p>Chassis extensions, crane fitting, and custom modifications.</p>
+                    </div>
+                    <div class="care-feature-card animate-on-scroll">
+                        <i class="fas fa-certificate"></i>
+                        <h3>Certification</h3>
+                        <p>All work is certified to meet Australian standards.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title text-center animate-on-scroll">
+                <span class="section-tag">Testimonials</span>
+                <h2>What Our Clients Say</h2>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card animate-on-scroll">
+                    <div>
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p>"The quality of the tipper body from AJ Stock is second to none. It's taken everything we've thrown at it and hasn't missed a beat. Their team was fantastic to deal with."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://via.placeholder.com/100x100/ccc/888?text=User" alt="Client 1">
+                        <div class="author-details">
+                            <h5>John Smith</h5>
+                            <span>Smith Construction</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card animate-on-scroll">
+                    <div>
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p>"We needed a fully custom service body. AJ Stock designed and built the perfect solution, improving our efficiency and safety on site. The build quality is exceptional."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://via.placeholder.com/100x100/ccc/888?text=User" alt="Client 2">
+                        <div class="author-details">
+                            <h5>Jane Doe</h5>
+                            <span>Fleet Manager, Resources Co.</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card animate-on-scroll">
+                    <div>
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p>"From the initial quote to delivery, the professionalism was outstanding. The aluminium tray is lightweight but incredibly strong. Highly recommended."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://via.placeholder.com/100x100/ccc/888?text=User" alt="Client 3">
+                        <div class="author-details">
+                            <h5>Mike Williams</h5>
+                            <span>Williams Electrical</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="global-footprint">
+        <div class="container">
+            <div class="global-footprint-content">
+                <div class="footprint-info animate-on-scroll">
+                    <span class="section-tag">Our Reach</span>
+                    <h2>Delivering Quality Australia-Wide</h2>
+                    <div class="footprint-stat">
+                        <h3>SA</h3>
+                        <p>Proudly based in Mount Gambier, South Australia.</p>
+                    </div>
+                    <div class="footprint-stat">
+                        <h3>AUS</h3>
+                        <p>Delivering custom truck bodies to clients all across Australia.</p>
+                    </div>
+                </div>
+                <div class="footprint-map animate-on-scroll">
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="insights-blog">
+        <div class="container">
+            <div class="section-title text-center animate-on-scroll">
+                <span class="section-tag">From the Field</span>
+                <h2>Insights & News</h2>
+            </div>
+            <div class="grid-4">
+                <div class="blog-card animate-on-scroll">
+                    <div class="blog-card-image">
+                        <img src="https://via.placeholder.com/400x250/ccc/888?text=Project+1" alt="Blog Post 1">
+                    </div>
+                    <div class="blog-card-content">
+                        <div class="blog-meta">
+                            <span class="tag">Projects</span>
+                            <span class="date">Nov 09, 2025</span>
+                        </div>
+                        <h3>How We Ensure Safe & On-Time Project Delivery</h3>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="blog-card animate-on-scroll">
+                    <div class="blog-card-image">
+                        <img src="https://via.placeholder.com/400x250/ccc/888?text=Workshop+News" alt="Blog Post 2">
+                    </div>
+                    <div class="blog-card-content">
+                        <div class="blog-meta">
+                            <span class="tag">News</span>
+                            <span class="date">Nov 02, 2025</span>
+                        </div>
+                        <h3>Top 5 Benefits of a Custom-Built Tipper Body</h3>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="blog-card animate-on-scroll">
+                    <div class="blog-card-image">
+                        <img src="https://via.placeholder.com/400x250/ccc/888?text=Truck+Maintenance" alt="Blog Post 3">
+                    </div>
+                    <div class="blog-card-content">
+                        <div class="blog-meta">
+                            <span class="tag">Engineering</span>
+                            <span class="date">Oct 25, 2025</span>
+                        </div>
+                        <h3>From Pallets to Oversized Loads: Built for the Job</h3>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="blog-card animate-on-scroll">
+                    <div class="blog-card-image">
+                        <img src="https://via.placeholder.com/400x250/ccc/888?text=Service+Body" alt="Blog Post 4">
+                    </div>
+                    <div class="blog-card-content">
+                        <div class="blog-meta">
+                            <span class="tag">Insights</span>
+                            <span class="date">Oct 18, 2025</span>
+                        </div>
+                        <h3>Refrigerated Trucking: Keeping Your Goods Fresh</h3>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center animate-on-scroll" style="margin-top: 50px;">
+                <a href="#" class="btn btn-primary btn-dark">Read More Posts</a>
+            </div>
+        </div>
+    </section>
+
+   
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col animate-on-scroll">
+                    <a href="#" class="footer-logo">AJ<span>Stock</span></a>
+                    <p>Australia's trusted name in transport engineering since 1896. We specialise in custom-built trays, tippers, and specialised bodies, all manufactured to the highest standards.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col animate-on-scroll">
+                    <h4>Our Products</h4>
+                    <ul>
+                        <li><a href="#">Custom Built Trays</a></li>
+                        <li><a href="#">Tippers</a></li>
+                        <li><a href="#">Specialised Bodies</a></li>
+                        <li><a href="#">Vehicle Fitouts</a></li>
+                        <li><a href="#">Repairs & Modifications</a></li>
+                        <li><a href="#">Spare Parts</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col animate-on-scroll">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Our Services</a></li>
+                        <li><a href="#">Gallery</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Get a Quote</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col animate-on-scroll">
+                    <h4>Contact Us</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 15-21 Sturt Street, Mount Gambier, SA 5290</li>
+                        <li><i class="fas fa-phone-alt"></i> (08) 8723 1111</li>
+                        <li><i class="fas fa-envelope"></i> enquiries@ajstock.com.au</li>
+                        <li><i class="fas fa-clock"></i> Mon-Fri: 8:00am - 5:00pm</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AJ Stock. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        
+        // --- 1. On-Scroll Animation Observer ---
+        const observerOptions = {
+            root: null, // relative to the viewport
+            rootMargin: '0px',
+            threshold: 0.1 // 10% of the item must be visible
+        };
+
+        const observerCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                    observer.unobserve(entry.target);
+                }
+            });
+        };
+
+        const observer = new IntersectionObserver(observerCallback, observerOptions);
+        const elementsToAnimate = document.querySelectorAll('.animate-on-scroll');
+        elementsToAnimate.forEach(el => observer.observe(el));
+        
+        // --- 2. Mobile Menu Toggle ---
+        const menuToggle = document.querySelector('.menu-toggle');
+        const mobileNav = document.querySelector('.mobile-nav-overlay');
+        const navLinks = document.querySelectorAll('.mobile-nav-link');
+        const body = document.body;
+
+        if (menuToggle && mobileNav) {
+            menuToggle.addEventListener('click', () => {
+                menuToggle.classList.toggle('active');
+                mobileNav.classList.toggle('active');
+                body.classList.toggle('mobile-menu-active'); // Toggle body class
+            });
+
+            // Close menu when a link is clicked
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    menuToggle.classList.remove('active');
+                    mobileNav.classList.remove('active');
+                    body.classList.remove('mobile-menu-active');
+                });
+            });
+        }
+    });
+
+    // --- 4. FAQ Accordion (NEW) ---
+        const accordionItems = document.querySelectorAll('.accordion-item');
+
+        accordionItems.forEach(item => {
+            const header = item.querySelector('.accordion-header');
+            const content = item.querySelector('.accordion-content');
+
+            // Set initial max-height for items marked 'active'
+            if (item.classList.contains('active')) {
+                content.style.maxHeight = content.scrollHeight + 'px';
+            }
+
+            header.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+
+                // Optional: Close all other items
+                // accordionItems.forEach(otherItem => {
+                //     otherItem.classList.remove('active');
+                //     otherItem.querySelector('.accordion-content').style.maxHeight = '0px';
+                // });
+
+                // Toggle the clicked item
+                if (!isActive) {
+                    item.classList.add('active');
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                } else {
+                    item.classList.remove('active');
+                    content.style.maxHeight = '0px';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
+```
